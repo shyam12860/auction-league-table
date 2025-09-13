@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yeff Pee Ell Auction Draft - League Table</title>
+    <style>
+        table {
+            border-collapse: collapse;
+            width: 100%;
+        }
+
+        th, td {
+            border: 1px solid black;
+            padding: 8px;
+            text-align: left;
+        }
+
+        th {
+            background-color: black;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Yeff Pee Ell Auction Draft</h1>
+            <p>League Table - Live Standings</p>
+        </div>
+        
+        <div class="table-container">
+            <div id="loading" class="loading">
+                🔄 Loading league data...
+            </div>
+            
+            <div id="error" class="error" style="display: none;">
+                ❌ Failed to load league data. Please try again.
+            </div>
+            
+            <table class="league-table" id="leagueTable" style="display: none;">
+                <thead>
+                    <tr>
+                        <th>Pos</th>
+                        <th>Team</th>
+                        <th>Player</th>
+                        <th>GW</th>
+                        <th>Total up to GW3</th>
+                        <th>Deductions</th>
+                        <th>Total</th>
+                    </tr>
+                </thead>
+                <tbody id="tableBody">
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <script>
+        const ORIGINAL_API_URL = 'https://draft.premierleague.com/api/league/147938/details';
+        const CORS_PROXY = 'https://api.allorigins.win/raw?url=';
+        const API_URL = CORS_PROXY + encodeURIComponent(ORIGINAL_API_URL);
+
+        const GW3_DATA = {"league":{"admin_entry":218313,"closed":true,"draft_dt":"2025-09-07T03:45:00Z","draft_pick_time_limit":90,"draft_status":"post","draft_tz_show":"Asia/Calcutta","id":42921,"ko_rounds":0,"make_code_public":false,"max_entries":16,"min_entries":2,"name":"Auction League","scoring":"c","start_event":1,"stop_event":38,"trades":"a","transaction_mode":"not-drafted","variety":"x","drafts":[{"id":45335,"draft_started":true,"draft_completed":"2025-08-15T14:35:28.313934Z","draft_dt":"2025-08-15T14:15:00Z","event":1,"league":42921,"order_method":"random"},{"id":45336,"draft_started":true,"draft_completed":null,"draft_dt":"2025-09-07T03:45:00Z","event":4,"league":42921,"order_method":"random"}],"is_renewed":true},"league_entries":[{"entry_id":218313,"entry_name":"Always Random","id":216344,"new_id":681999,"joined_time":"2025-08-10T04:19:11.225644Z","player_first_name":"Chandirasekaran","player_last_name":"K","short_name":"CK","waiver_pick":10},{"entry_id":218314,"entry_name":"Koyakka","id":216345,"new_id":682071,"joined_time":"2025-08-10T04:19:11.338055Z","player_first_name":"Alok","player_last_name":"Edasseri","short_name":"AE","waiver_pick":3},{"entry_id":218315,"entry_name":"Red Devils","id":216346,"new_id":683774,"joined_time":"2025-08-10T04:19:11.361770Z","player_first_name":"Teja","player_last_name":"Katragadda","short_name":"TK","waiver_pick":1},{"entry_id":218316,"entry_name":"blues","id":216347,"new_id":682092,"joined_time":"2025-08-10T04:19:11.385824Z","player_first_name":"Aswin","player_last_name":"Ravikumar","short_name":"AR","waiver_pick":8},{"entry_id":218317,"entry_name":"Slot it in","id":216348,"new_id":682052,"joined_time":"2025-08-10T04:19:11.410003Z","player_first_name":"Mahesh","player_last_name":"Kumar","short_name":"MK","waiver_pick":6},{"entry_id":218318,"entry_name":"van de Wall","id":216349,"new_id":683376,"joined_time":"2025-08-10T04:19:11.434506Z","player_first_name":"Arvind","player_last_name":"Ramachandran","short_name":"AR1","waiver_pick":2},{"entry_id":218320,"entry_name":"Arteta ball","id":216351,"new_id":682029,"joined_time":"2025-08-10T04:19:11.480976Z","player_first_name":"Aahir","player_last_name":"Giri","short_name":"AG","waiver_pick":4},{"entry_id":218321,"entry_name":"Adama Jaichomada","id":216352,"new_id":682013,"joined_time":"2025-08-10T04:19:11.504335Z","player_first_name":"Shyam","player_last_name":"Subramaniyam","short_name":"SS","waiver_pick":5},{"entry_id":218322,"entry_name":"GGWP","id":216353,"new_id":682026,"joined_time":"2025-08-10T04:19:11.529698Z","player_first_name":"Karunananth","player_last_name":"Varun","short_name":"KV","waiver_pick":12},{"entry_id":218323,"entry_name":"Grimblin Skaddle","id":216354,"new_id":682031,"joined_time":"2025-08-10T04:19:11.555721Z","player_first_name":"Nobin","player_last_name":"Jose","short_name":"NJ","waiver_pick":11},{"entry_id":218324,"entry_name":"Ballon D'orgu","id":216355,"new_id":683194,"joined_time":"2025-08-10T04:19:11.581205Z","player_first_name":"Hrishikesh","player_last_name":"Sridhar","short_name":"HS","waiver_pick":9},{"entry_id":346342,"entry_name":"Bald fraud","id":346004,"new_id":683524,"joined_time":"2025-08-13T16:28:39.761631Z","player_first_name":"Amruth","player_last_name":"Parakkattil","short_name":"AP","waiver_pick":7}],"standings":[{"event_total":0,"last_rank":1,"league_entry":216353,"rank":1,"rank_sort":1,"total":143},{"event_total":0,"last_rank":2,"league_entry":216354,"rank":2,"rank_sort":2,"total":140},{"event_total":0,"last_rank":3,"league_entry":216344,"rank":3,"rank_sort":3,"total":136},{"event_total":0,"last_rank":4,"league_entry":216355,"rank":4,"rank_sort":4,"total":125},{"event_total":0,"last_rank":5,"league_entry":216347,"rank":5,"rank_sort":5,"total":124},{"event_total":0,"last_rank":6,"league_entry":346004,"rank":6,"rank_sort":6,"total":119},{"event_total":0,"last_rank":7,"league_entry":216348,"rank":7,"rank_sort":7,"total":114},{"event_total":0,"last_rank":8,"league_entry":216352,"rank":8,"rank_sort":8,"total":110},{"event_total":0,"last_rank":9,"league_entry":216351,"rank":9,"rank_sort":9,"total":105},{"event_total":0,"last_rank":10,"league_entry":216345,"rank":10,"rank_sort":10,"total":101},{"event_total":0,"last_rank":11,"league_entry":216349,"rank":11,"rank_sort":11,"total":81},{"event_total":0,"last_rank":12,"league_entry":216346,"rank":12,"rank_sort":12,"total":57}]};
+        
+        const DEDUCTIONS = [
+            { "new_id": 682026, "deduction": 1 },
+            { "new_id": 683524, "deduction": 5 },
+        ]
+
+        async function loadLeagueData() {
+            const loading = document.getElementById('loading');
+            const error = document.getElementById('error');
+            const table = document.getElementById('leagueTable');
+
+            loading.style.display = 'block';
+            error.style.display = 'none';
+            table.style.display = 'none';
+
+            try {
+                const response = await fetch(API_URL);
+                if (!response.ok) {
+                    throw new Error(`HTTP error! status: ${response.status}`);
+                }
+
+                const data = await response.json();
+                displayLeagueTable(data, GW3_DATA);
+
+            } catch (err) {
+                console.error('Error loading league data:', err);
+                loading.style.display = 'none';
+                error.style.display = 'block';
+                error.innerHTML = `❌ Failed to load league data: ${err.message}<br>Please check if the API is accessible.`;
+            }
+        }
+        
+        function displayLeagueTable(data, gw3Data) {
+            const loading = document.getElementById('loading');
+            const table = document.getElementById('leagueTable');
+            const tableBody = document.getElementById('tableBody');
+
+            const teamInfo = {};
+            data.league_entries.forEach(entry => {
+                teamInfo[entry.id] = {
+                    name: entry.entry_name,
+                    player: `${entry.player_first_name || ''} ${entry.player_last_name || ''}`.trim() || 'Unknown Player'
+                };
+            });
+
+            const newIdToOldId = {};
+            gw3Data.league_entries.forEach(entry => {
+                if (entry.new_id) {
+                    newIdToOldId[entry.new_id] = entry.id;
+                }
+            });
+
+            const gw3Standings = {};
+            gw3Data.standings.forEach(standing => {
+                gw3Standings[standing.league_entry] = standing.total || 0;
+            });
+
+            const deductionsLookup = {};
+            DEDUCTIONS.forEach(deduction => {
+                deductionsLookup[deduction.new_id] = deduction.deduction;
+            });
+
+
+
+            const sortedTeams = data.standings
+                .map(standing => {
+                    const oldLeagueEntryId = newIdToOldId[standing.league_entry];
+                    const gw3Total = oldLeagueEntryId ? gw3Standings[oldLeagueEntryId] : 0;
+                    const currentTotal = standing.total || 0;
+                    const deduction = deductionsLookup[standing.league_entry] || 0;
+                    const combinedTotal = gw3Total + currentTotal - deduction;
+
+                    return {
+                        id: standing.league_entry,
+                        totalPoints: combinedTotal,
+                        gameweekPoints: standing.event_total || 0,
+                        gw3Total: gw3Total,
+                        deduction: deduction,
+                        rank: standing.rank || 0,
+                        ...teamInfo[standing.league_entry]
+                    };
+                })
+                .filter(team => team.name) 
+                .sort((a, b) => {
+                    
+                    if (b.totalPoints !== a.totalPoints) {
+                        return b.totalPoints - a.totalPoints;
+                    }
+                    
+                    if (a.rank && b.rank) {
+                        return a.rank - b.rank;
+                    }
+                    return 0;
+                });
+
+            
+            tableBody.innerHTML = '';
+
+            sortedTeams.forEach((team, index) => {
+                const row = document.createElement('tr');
+                const position = index + 1;
+
+                
+                if (position <= 3) {
+                    row.classList.add('top-3');
+                }
+
+                row.innerHTML = `
+                    <td class="position">${position}</td>
+                    <td class="team-name">${team.name}</td>
+                    <td class="player-name">${team.player}</td>
+                    <td class="points">${team.gameweekPoints}</td>
+                    <td class="points">${team.gw3Total}</td>
+                    <td class="points">${team.deduction > 0 ? '-' + team.deduction : '0'}</td>
+                    <td class="points">${team.totalPoints}</td>
+                `;
+
+                tableBody.appendChild(row);
+            });
+
+            
+            loading.style.display = 'none';
+            table.style.display = 'table';
+        }
+        
+        
+        document.addEventListener('DOMContentLoaded', loadLeagueData);
+    </script>
+</body>
+</html>

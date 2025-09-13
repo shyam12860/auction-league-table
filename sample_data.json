@@ -1,0 +1,254 @@
+{
+  "league": {
+    "admin_entry": 676990,
+    "closed": true,
+    "draft_dt": "2025-09-13T06:45:00Z",
+    "draft_pick_time_limit": 90,
+    "draft_status": "post",
+    "draft_tz_show": "Asia/Calcutta",
+    "id": 147938,
+    "ko_rounds": 0,
+    "make_code_public": false,
+    "max_entries": 16,
+    "min_entries": 2,
+    "name": "FPL website is so badd",
+    "scoring": "c",
+    "start_event": 4,
+    "stop_event": 38,
+    "trades": "a",
+    "transaction_mode": "waivers",
+    "variety": "x",
+    "drafts": [
+      {
+        "id": 155648,
+        "draft_started": true,
+        "draft_completed": "2025-09-13T07:05:26.160536Z",
+        "draft_dt": "2025-09-13T06:45:00Z",
+        "event": 4,
+        "league": 147938,
+        "order_method": "random"
+      }
+    ],
+    "is_renewed": false
+  },
+  "league_entries": [
+    {
+      "entry_id": 676990,
+      "entry_name": "Your PM sucks",
+      "id": 681999,
+      "joined_time": "2025-09-12T15:37:20.984991Z",
+      "player_first_name": "Chandirasekaran",
+      "player_last_name": "K",
+      "short_name": "CK",
+      "waiver_pick": 1
+    },
+    {
+      "entry_id": 677004,
+      "entry_name": "Life gives u Lammens",
+      "id": 682013,
+      "joined_time": "2025-09-12T15:42:22.262789Z",
+      "player_first_name": "Shyam",
+      "player_last_name": "Subramaniyam",
+      "short_name": "SS",
+      "waiver_pick": 2
+    },
+    {
+      "entry_id": 677017,
+      "entry_name": "WRS 2.0",
+      "id": 682026,
+      "joined_time": "2025-09-12T15:49:15.486620Z",
+      "player_first_name": "Karunananth",
+      "player_last_name": "Varun",
+      "short_name": "KV",
+      "waiver_pick": 3
+    },
+    {
+      "entry_id": 677020,
+      "entry_name": "Wood if I could",
+      "id": 682029,
+      "joined_time": "2025-09-12T15:51:08.441477Z",
+      "player_first_name": "Aahir",
+      "player_last_name": "Giri",
+      "short_name": "AG",
+      "waiver_pick": 4
+    },
+    {
+      "entry_id": 677022,
+      "entry_name": "Grimblin Skaddle",
+      "id": 682031,
+      "joined_time": "2025-09-12T15:51:51.292443Z",
+      "player_first_name": "Nobin",
+      "player_last_name": "Jose",
+      "short_name": "NJ",
+      "waiver_pick": 5
+    },
+    {
+      "entry_id": 677043,
+      "entry_name": "Slot it in",
+      "id": 682052,
+      "joined_time": "2025-09-12T16:00:10.511632Z",
+      "player_first_name": "Mahesh",
+      "player_last_name": "Kumar",
+      "short_name": "MK",
+      "waiver_pick": 6
+    },
+    {
+      "entry_id": 677061,
+      "entry_name": "Imbichi koya",
+      "id": 682071,
+      "joined_time": "2025-09-12T16:06:43.352940Z",
+      "player_first_name": "Alok",
+      "player_last_name": "Edasseri",
+      "short_name": "AE",
+      "waiver_pick": 7
+    },
+    {
+      "entry_id": 677082,
+      "entry_name": "Seskonthebeach",
+      "id": 682092,
+      "joined_time": "2025-09-12T16:12:54.229357Z",
+      "player_first_name": "Aswin",
+      "player_last_name": "Ravikumar",
+      "short_name": "AR",
+      "waiver_pick": 8
+    },
+    {
+      "entry_id": 678159,
+      "entry_name": "Ballon D'orgu",
+      "id": 683194,
+      "joined_time": "2025-09-12T23:42:18.811127Z",
+      "player_first_name": "Hrishikesh",
+      "player_last_name": "Sridhar",
+      "short_name": "HS",
+      "waiver_pick": 9
+    },
+    {
+      "entry_id": 678338,
+      "entry_name": "Beef Cherki",
+      "id": 683376,
+      "joined_time": "2025-09-13T01:28:57.146841Z",
+      "player_first_name": "Arvind",
+      "player_last_name": "Ramachandran",
+      "short_name": "AR1",
+      "waiver_pick": 10
+    },
+    {
+      "entry_id": 678482,
+      "entry_name": "Mo Salah Dosas",
+      "id": 683524,
+      "joined_time": "2025-09-13T03:35:42.779799Z",
+      "player_first_name": "Amruth",
+      "player_last_name": "Parakkattil",
+      "short_name": "AP",
+      "waiver_pick": 11
+    },
+    {
+      "entry_id": 678723,
+      "entry_name": "Teja Oru Doku",
+      "id": 683774,
+      "joined_time": "2025-09-13T06:40:52.462073Z",
+      "player_first_name": "Karu",
+      "player_last_name": "Varu",
+      "short_name": "KV1",
+      "waiver_pick": 12
+    }
+  ],
+  "standings": [
+    {
+      "event_total": 0,
+      "last_rank": null,
+      "league_entry": 681999,
+      "rank": null,
+      "rank_sort": null,
+      "total": 0
+    },
+    {
+      "event_total": 0,
+      "last_rank": null,
+      "league_entry": 682013,
+      "rank": null,
+      "rank_sort": null,
+      "total": 0
+    },
+    {
+      "event_total": 0,
+      "last_rank": null,
+      "league_entry": 682026,
+      "rank": null,
+      "rank_sort": null,
+      "total": 0
+    },
+    {
+      "event_total": 0,
+      "last_rank": null,
+      "league_entry": 682029,
+      "rank": null,
+      "rank_sort": null,
+      "total": 0
+    },
+    {
+      "event_total": 0,
+      "last_rank": null,
+      "league_entry": 682031,
+      "rank": null,
+      "rank_sort": null,
+      "total": 0
+    },
+    {
+      "event_total": 0,
+      "last_rank": null,
+      "league_entry": 682052,
+      "rank": null,
+      "rank_sort": null,
+      "total": 0
+    },
+    {
+      "event_total": 0,
+      "last_rank": null,
+      "league_entry": 682071,
+      "rank": null,
+      "rank_sort": null,
+      "total": 0
+    },
+    {
+      "event_total": 0,
+      "last_rank": null,
+      "league_entry": 682092,
+      "rank": null,
+      "rank_sort": null,
+      "total": 0
+    },
+    {
+      "event_total": 0,
+      "last_rank": null,
+      "league_entry": 683194,
+      "rank": null,
+      "rank_sort": null,
+      "total": 0
+    },
+    {
+      "event_total": 0,
+      "last_rank": null,
+      "league_entry": 683376,
+      "rank": null,
+      "rank_sort": null,
+      "total": 0
+    },
+    {
+      "event_total": 0,
+      "last_rank": null,
+      "league_entry": 683524,
+      "rank": null,
+      "rank_sort": null,
+      "total": 0
+    },
+    {
+      "event_total": 0,
+      "last_rank": null,
+      "league_entry": 683774,
+      "rank": null,
+      "rank_sort": null,
+      "total": 0
+    }
+  ]
+}
