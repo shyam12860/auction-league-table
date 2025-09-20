@@ -44,10 +44,11 @@
                         <th>Pos</th>
                         <th>Team</th>
                         <th>Player</th>
-                        <th>GW</th>
-                        <th>Total up to GW3</th>
+                        <th>Score from old league (GW 1-3)</th>
                         <th>Deductions</th>
-                        <th>Total</th>
+                        <th>Current GW</th>
+                        <th>New league's total (GW 4-38)</th>
+                        <th>Season total</th>
                     </tr>
                 </thead>
                 <tbody id="tableBody">
@@ -139,6 +140,7 @@
                         totalPoints: combinedTotal,
                         gameweekPoints: standing.event_total || 0,
                         gw3Total: gw3Total,
+                        currentTotal: currentTotal,
                         deduction: deduction,
                         rank: standing.rank || 0,
                         ...teamInfo[standing.league_entry]
@@ -173,9 +175,10 @@
                     <td class="position">${position}</td>
                     <td class="team-name">${team.name}</td>
                     <td class="player-name">${team.player}</td>
-                    <td class="points">${team.gameweekPoints}</td>
                     <td class="points">${team.gw3Total}</td>
                     <td class="points">${team.deduction > 0 ? '-' + team.deduction : '0'}</td>
+                    <td class="points">${team.gameweekPoints}</td>
+                    <td class="points">${team.currentTotal}</td>
                     <td class="points">${team.totalPoints}</td>
                 `;
 
